@@ -42,6 +42,9 @@ def main():
         reader = csv.DictReader(f)
         fields, rows = reader.fieldnames, list(reader)
 
+    if DRY_RUN:  # トークンが有効か、どのアカウントかを確認
+        print("接続アカウント:", call("GET", "me", {"fields": "username"}).get("username"))
+
     now = datetime.now(JST)
     due = []
     for r in rows:
