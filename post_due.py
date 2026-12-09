@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 JST = timezone(timedelta(hours=9))
 API = "https://graph.threads.net/v1.0"
 CSV_PATH = os.environ.get("POSTS_CSV", "posts.csv")
-TOKEN = os.environ["THREADS_ACCESS_TOKEN"]
+TOKEN = os.environ["THREADS_ACCESS_TOKEN"].strip().strip("\"'")
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "1"))
 MAX_LATE_HOURS = float(os.environ.get("MAX_LATE_HOURS", "6"))  # これ以上遅れたものは自動では出さない
